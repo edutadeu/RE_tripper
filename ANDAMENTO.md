@@ -4,10 +4,10 @@ Atualizado em 26/12/2026. Atualize este arquivo sempre que terminar uma etapa ou
 
 ## Próximo passo
 
-1. O dono do projeto liga o Actions no site (aba "Actions", botão verde).
-2. Ele cadastra os dois Secrets, `RE_KEYSTORE` e `RE_KEYSTORE_PASSWORD`.
-3. Depois disso, enviar os commits locais com `git push`. O envio dispara a primeira compilação.
-   Conferir o resultado na aba "Actions" e corrigir o que falhar.
+O dono do projeto baixa o APK, instala e abre no celular (Android 12 ou mais novo):
+https://github.com/gabrieland2-ops/RE_tripper/actions/runs/52032196421 (seção "Artifacts").
+Confirmando que abriu, a etapa 2 termina. Como a moto ainda não chegou, seguir com o plano da
+etapa 4 (pardais), que precisa de aprovação antes de programar.
 
 ## Etapas
 
@@ -19,11 +19,11 @@ Atualizado em 26/12/2026. Atualize este arquivo sempre que terminar uma etapa ou
 - [x] Fork ligado como `origin` e primeiro commit enviado
 
 ### 2. Gerar o app na nuvem
-- [ ] Receita `.github/workflows/apk.yml`: escrita, ainda não executada
+- [x] Receita `.github/workflows/apk.yml`: testes e APK assinado passaram na nuvem
 - [x] Chave de assinatura criada, guardada fora do repositório
-- [ ] Actions ligado e Secrets cadastrados pelo dono do projeto
+- [x] Actions ligado e Secrets cadastrados pelo dono do projeto
 - [ ] Cópia de segurança da chave feita pelo dono do projeto
-- [ ] Nome "RE Tripper" e identificador próprio: escritos, ainda não compilados
+- [x] Nome "RE Tripper" e identificador próprio: compilados na nuvem, ainda não vistos no celular
 - [ ] APK instalado e aberto no celular (Android 12 ou mais novo)
 
 ### 3. Testar na moto (a moto ainda não chegou)

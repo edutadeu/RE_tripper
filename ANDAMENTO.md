@@ -4,8 +4,10 @@ Atualizado em 26/12/2026. Atualize este arquivo sempre que terminar uma etapa ou
 
 ## Próximo passo
 
-Etapa 2: criar a receita do GitHub Actions que testa e gera o APK a cada envio. Antes, confirmar
-que o Actions está ligado no fork (o GitHub costuma desligá-lo em cópias; aba "Actions" do site).
+1. O dono do projeto liga o Actions no site (aba "Actions", botão verde).
+2. Ele cadastra os dois Secrets, `RE_KEYSTORE` e `RE_KEYSTORE_PASSWORD`.
+3. Depois disso, enviar os commits locais com `git push`. O envio dispara a primeira compilação.
+   Conferir o resultado na aba "Actions" e corrigir o que falhar.
 
 ## Etapas
 
@@ -13,13 +15,15 @@ que o Actions está ligado no fork (o GitHub costuma desligá-lo em cópias; aba
 - [x] Código original baixado nesta pasta (versão 1.0.2, commit `07263ca`)
 - [x] Projeto original configurado como `upstream`, com envio bloqueado
 - [x] Diretrizes e andamento escritos
-- [x] Fork criado no GitHub: https://github.com/gabrieland2-ops/Cruizer
+- [x] Fork criado no GitHub: https://github.com/gabrieland2-ops/RE_tripper
 - [x] Fork ligado como `origin` e primeiro commit enviado
 
 ### 2. Gerar o app na nuvem
-- [ ] Receita separada no GitHub Actions: testes e APK a cada envio, sem publicar versão
-- [ ] Chave de assinatura fixa nos Secrets, com cópia de segurança
-- [ ] Identificador e nome próprios, para conviver com o Cruizer original
+- [ ] Receita `.github/workflows/apk.yml`: escrita, ainda não executada
+- [x] Chave de assinatura criada, guardada fora do repositório
+- [ ] Actions ligado e Secrets cadastrados pelo dono do projeto
+- [ ] Cópia de segurança da chave feita pelo dono do projeto
+- [ ] Nome "RE Tripper" e identificador próprio: escritos, ainda não compilados
 - [ ] APK instalado e aberto no celular (Android 12 ou mais novo)
 
 ### 3. Testar na moto (a moto ainda não chegou)
@@ -36,7 +40,10 @@ que o Actions está ligado no fork (o GitHub costuma desligá-lo em cópias; aba
 
 ## Decisões
 
-- O fork se chama `Cruizer` no GitHub e a pasta local se chama `RE_tripper`. É o mesmo projeto.
+- O fork foi renomeado de `Cruizer` para `RE_tripper`, igual à pasta local.
+- Identificador do app: `io.github.gabrieland2ops.retripper`. Não mudar mais, senão o Android o trata como outro app.
+- A receita da nuvem numera cada APK sozinha. Não é preciso aumentar `versionCode` à mão.
+- Não usar o `release.yml` do projeto original: ele publica versão oficial.
 - Compilar na nuvem, sem o SDK do Android no computador.
 - Partir do Cruizer em vez de criar um app do zero.
 - Radares: começar pelo OpenStreetMap. Outras bases, só se a licença permitir.

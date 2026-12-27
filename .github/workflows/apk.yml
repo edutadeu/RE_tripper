@@ -1,0 +1,87 @@
+name: Gerar APK
+
+# Testa o código e gera um APK instalável a cada envio. Não publica versão oficial.
+# O arquivo pronto fica na página da execução, em "Artifacts".
+
+on:
+  push:
+    branches: [master]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Aceitar licenças do SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+      - name: Rodar testes
+        run: bash ./gradlew app:testDebugUnitTest --no-daemon
+
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Aceitar licenças do SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+
+      - name: Preparar chave de assinatura
+        id: chave
+        env:
+          KEYSTORE: ${{ secrets.RE_KEYSTORE }}
+          SENHA: ${{ secrets.RE_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ] || [ -z "$SENHA" ]; then
+            echo "::warning::Chave de assinatura ausente. O app foi compilado, mas o APK não será entregue porque o Android não o instalaria."
+            echo "pronta=nao" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/re.keystore"
+          keytool -list -keystore "$RUNNER_TEMP/re.keystore" -storepass:env SENHA -alias retripper > /dev/null
+          echo "pronta=sim" >> "$GITHUB_OUTPUT"
+
+      - name: Compilar sem assinatura
+        if: steps.chave.outputs.pronta == 'nao'
+        run: bash ./gradlew app:assembleRelease --no-daemon
+
+      - name: Compilar e assinar
+        if: steps.chave.outputs.pronta == 'sim'
+        env:
+          RELEASE_KEYSTORE_PATH: ${{ runner.temp }}/re.keystore
+          RELEASE_STORE_PASSWORD: ${{ secrets.RE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: retripper
+          CI_VERSION_NAME: 1.0.2-re.${{ github.run_number }}
+        run: |
+          export CI_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))
+          bash ./gradlew app:assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "RE_Tripper-${{ github.run_number }}.apk"
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs "RE_Tripper-${{ github.run_number }}.apk"
+
+      - name: Guardar APK
+        if: steps.chave.outputs.pronta == 'sim'
+        uses: actions/upload-artifact@v4
+        with:
+          name: RE_Tripper-${{ github.run_number }}
+          path: RE_Tripper-*.apk
+          if-no-files-found: error

@@ -40,11 +40,14 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "site.casiopea.cruizer"
+        applicationId = "io.github.gabrieland2ops.retripper"
         minSdk = 31
         targetSdk = 37
         versionCode = 50
         versionName = "1.0.2"
+        // RE Tripper: the cloud build numbers every APK so each one installs over the last.
+        providers.environmentVariable("CI_VERSION_CODE").orNull?.let { versionCode = it.toInt() }
+        providers.environmentVariable("CI_VERSION_NAME").orNull?.let { versionName = it }
     }
 
     testOptions {

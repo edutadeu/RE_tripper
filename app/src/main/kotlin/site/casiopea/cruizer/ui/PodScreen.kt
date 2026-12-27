@@ -123,7 +123,7 @@ internal fun PodScreen(modifier: Modifier = Modifier) {
         // App Header
         item {
             Column {
-                Text("Cruizer", style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold))
+                Text("RE Tripper", style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold))
                 Text("Royal Enfield Tripper Pod", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

@@ -92,7 +92,7 @@ fun OnboardingScreen(
         // App Header
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                "Cruizer",
+                "RE Tripper",
                 style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.primary,
             )

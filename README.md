@@ -1,3 +1,9 @@
+# RE Tripper
+
+> Modified version of [Cruizer](https://github.com/nxs-neo/Cruizer) by neo, changed since
+> December 2026 and kept under the same GPL-3.0-or-later license. The text below is the
+> original project's README.
+
 # Cruizer
 
 <p align="center">

@@ -4,10 +4,11 @@ Atualizado em 26/12/2026. Atualize este arquivo sempre que terminar uma etapa ou
 
 ## Próximo passo
 
-O dono do projeto baixa o APK, instala e abre no celular (Android 12 ou mais novo):
+Obter a aprovação do plano em `docs/PLANO-RADARES.md`. Aprovado, executar o item 1 da ordem de
+execução: lista de radares e detecção, com testes automáticos.
+
+Pendente com o dono do projeto: instalar e abrir o APK no celular (Android 12 ou mais novo):
 https://github.com/gabrieland2-ops/RE_tripper/actions/runs/52032196421 (seção "Artifacts").
-Confirmando que abriu, a etapa 2 termina. Como a moto ainda não chegou, seguir com o plano da
-etapa 4 (pardais), que precisa de aprovação antes de programar.
 
 ## Etapas
 
@@ -32,8 +33,10 @@ etapa 4 (pardais), que precisa de aprovação antes de programar.
 - [ ] Nossa versão testada da mesma forma
 
 ### 4. Aviso de pardais
-- [ ] Plano apresentado e aprovado
-- [ ] Cobertura de radares do OpenStreetMap medida na região (perguntar qual é)
+- [x] Plano escrito em `docs/PLANO-RADARES.md`
+- [ ] Plano aprovado
+- [x] Radares do OpenStreetMap contados no Brasil e por estado
+- [ ] Cobertura comparada com radares que o dono do projeto conhece
 - [ ] Detecção por GPS, distância e sentido, com testes automáticos
 - [ ] Modo de simulação sem a moto
 - [ ] Aviso no Pod e reforço por som ou voz no celular
@@ -53,7 +56,8 @@ etapa 4 (pardais), que precisa de aprovação antes de programar.
 - O protocolo documentado do Pod não prevê texto livre nem ícone de radar. O aviso terá de
   combinar ícones existentes e distância, sem parecer uma curva.
 - O projeto wazetripper (https://github.com/jnsdias/wazetripper) fez um experimento com radar.
-  Falta estudá-lo.
+  Estudado: usa um ícone
+  pequeno de pino (`0x3C`), que o projeto declara verificado em um Pod de Meteor 350.
 - `.github/workflows/release.yml` já compila, mas publica versão oficial e, sem chave de
   assinatura, gera um APK que o Android não instala.
 - Busca no código: nada encontrado que dependa do `applicationId` atual.

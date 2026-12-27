@@ -4,11 +4,12 @@ Atualizado em 26/12/2026. Atualize este arquivo sempre que terminar uma etapa ou
 
 ## Próximo passo
 
-Obter a aprovação do plano em `docs/PLANO-RADARES.md`. Aprovado, executar o item 1 da ordem de
-execução: lista de radares e detecção, com testes automáticos.
+Item 2 do plano em `docs/PLANO-RADARES.md`: voz em português e tela de simulação, incluindo o
+crédito ao OpenStreetMap visível no app. O detector (`radar/RadarDetector.kt`) já existe, mas
+nada no app o chama ainda.
 
 Pendente com o dono do projeto: instalar e abrir o APK no celular (Android 12 ou mais novo):
-https://github.com/gabrieland2-ops/RE_tripper/actions/runs/52032196421 (seção "Artifacts").
+https://github.com/gabrieland2-ops/RE_tripper/actions/runs/52033593941 (seção "Artifacts").
 
 ## Etapas
 
@@ -34,10 +35,10 @@ https://github.com/gabrieland2-ops/RE_tripper/actions/runs/52032196421 (seção 
 
 ### 4. Aviso de pardais
 - [x] Plano escrito em `docs/PLANO-RADARES.md`
-- [ ] Plano aprovado
+- [x] Plano aprovado
 - [x] Radares do OpenStreetMap contados no Brasil e por estado
 - [ ] Cobertura comparada com radares que o dono do projeto conhece
-- [ ] Detecção por GPS, distância e sentido, com testes automáticos
+- [x] Lista de radares e detecção, com testes automáticos aprovados na nuvem (nunca testada em rua)
 - [ ] Modo de simulação sem a moto
 - [ ] Aviso no Pod e reforço por som ou voz no celular
 

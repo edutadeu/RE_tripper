@@ -1,6 +1,7 @@
 # Plano: aviso de pardais
 
-Situação: **proposto em 26/12/2026, aguardando aprovação.** Nada disto está programado.
+Situação: **aprovado em 26/12/2026.** O item 1 da ordem de execução está programado, mas o app
+ainda não o usa: isso começa no item 2.
 
 ## O que o usuário vai perceber
 
@@ -11,13 +12,15 @@ Passou do radar, tudo volta ao normal. Não é preciso tocar em nada.
 ## 1. Dados
 
 - Fonte: OpenStreetMap, `highway=speed_camera`. Medição de 26/12/2026 no Brasil: 10.323
-  radares, 8.875 com limite de velocidade (86%), 2.013 com sentido informado (19%), 3.435
+  radares, 8.875 com limite de velocidade (86%), 2.013 com sentido informado (19%; só 714, ou 7%, em graus ou
+  ponto cardeal, que é o que o app consegue usar), 3.435
   editados pela última vez em 2026 (33%).
 - Por estado: SP 3.106, MG 1.330, PR 991, RJ 824, RS 623, SC 580, CE 564, GO 353, BA 331,
   PE 275, DF 273, ES 176, MT 127, PB 122, SE 113, MA 112, MS 100, RN 73, PA 71, AL 42, PI 41,
   TO 37, RO 27, RR 21, AM 11, AC 0, AP 0.
 - Isso mede quantos estão cadastrados, não quantos existem. Falta comparar com radares conhecidos.
-- A lista vai dentro do app e é renovada a cada versão gerada. O app continua **sem permissão de
+- A lista vai dentro do app (`app/src/main/assets/radares-br.csv`, 10.310 radares sem repetições).
+  Para renová-la: `node tools/atualizar-radares.mjs` e gerar nova versão. O app continua **sem permissão de
   internet**, o que garante que a localização não sai do celular.
 - Complemento a verificar: "Dados dos Radares" da ANTT (rodovias federais concedidas, licença
   Creative Commons Atribuição). O portal estava inacessível em 26/12/2026; falta confirmar se
@@ -28,7 +31,9 @@ Passou do radar, tudo volta ao normal. Não é preciso tocar em nada.
 
 - A cada leitura do GPS (1 por segundo), procurar radares próximos.
 - Avisar só se o radar estiver à frente (diferença de rumo de até 25 graus) e perto da linha de
-  deslocamento (até 30 m para o lado). Isso descarta a maioria das ruas paralelas e transversais.
+  deslocamento: até 30 m para o lado, mais 15% da distância. A folga evita perder radares em
+  curvas suaves. Ruas paralelas muito próximas ainda podem gerar aviso falso.
+- Exigir duas leituras seguidas, para não avisar no meio de uma conversão.
 - Quando houver sentido cadastrado, usá-lo apenas para descartar vias transversais, porque o
   significado do campo varia entre os colaboradores.
 - Distância do aviso conforme a velocidade: cerca de 15 segundos antes, entre 200 e 500 m.
@@ -67,6 +72,6 @@ Passou do radar, tudo volta ao normal. Não é preciso tocar em nada.
 ## Limites conhecidos
 
 - Não cobre radares móveis nem os que ninguém cadastrou. Silêncio não significa ausência de radar.
-- Pode avisar radar da pista contrária, porque 81% não têm sentido cadastrado.
+- Pode avisar radar da pista contrária, porque 93% não têm sentido aproveitável.
 - O limite falado pode estar desatualizado. Vale sempre a placa.
 - O pino foi visto em Meteor 350, não em Shotgun 650.

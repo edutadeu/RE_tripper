@@ -15,5 +15,8 @@ code, assets, or binaries are included or redistributed.
   Gadgetbridge's icon-matching approach; the CoMaps navigation provider
   contract follows Gadgetbridge's `CoMapsNavigationReceiver`. This is why
   Cruizer is licensed GPL-3.0-or-later.
+- **OpenStreetMap** — the speed-camera list added by RE Tripper
+  (`app/src/main/assets/radares-br.csv`) is © OpenStreetMap contributors, available
+  under the Open Database License (ODbL) 1.0: https://www.openstreetmap.org/copyright
 
 Author: neo (<site.casiopea.cruizer>)
